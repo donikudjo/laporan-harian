@@ -374,14 +374,14 @@ function fileName() {
 async function makePdf() {
   if (!window.html2pdf) throw new Error('Pembuat PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
   const el = document.getElementById('pdf');
-  el.innerHTML = pdfHTML();
+  el.innerHTML = '<div style="width:794px;background:#fff">' + pdfHTML() + '</div>';
   const blob = await html2pdf().set({
     margin: 0, filename: fileName(),
     image: { type: 'jpeg', quality: 0.95 },
     html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
     jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] },
     pagebreak: { mode: ['css'], avoid: '.p-sec' }
-  }).from(el).outputPdf('blob');
+  }).from(el.firstElementChild).outputPdf('blob');
   el.innerHTML = '';
   return blob;
 }

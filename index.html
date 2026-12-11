@@ -1,0 +1,452 @@
+TEST123
+line2<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Harian</title>
+<meta name="claude:search" content="Form laporan harian untuk koordinator dan admin studio. Admin mengisi timeline tugas, angka chat, order, earning per platform, freelance, kendala dan catatan, lalu mengunduh atau membagikan laporan sebagai PDF. Tampilan form kartu putih dengan aksen hijau tua.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F3EF;font-family:Inter,system-ui,sans-serif;color:#1B1B19}
+input,select,textarea,button{font:inherit;color:#1B1B19}
+input:focus,select:focus,textarea:focus{outline:2px solid #0F766E;outline-offset:1px}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0F5F59}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1.1}
+.sub{font-size:15px;color:#55534E}
+.layout{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.form{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.aside{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px;position:sticky;top:16px}
+.card{background:#fff;border:1px solid #E4E1D9;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-size:17px;font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#55534E;font-weight:500;min-width:0}
+.in{height:46px;border:1px solid #D6D3CB;border-radius:10px;padding:0 12px;font-size:15px;background:#fff;min-width:0;width:100%}
+.in.big{font-size:17px;font-weight:600}
+.in.dash{border-style:dashed;background:#FAFAF8}
+textarea.in{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
+.grp{display:flex;flex-direction:column;gap:10px}
+.grp-t{font-size:13px;font-weight:600}
+.num{width:28px;height:28px;border-radius:999px;background:#E3F1EF;color:#0A4743;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.x{width:46px;height:46px;border-radius:10px;border:1px solid #E4E1D9;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.add{align-self:flex-start;height:44px;padding:0 16px;border-radius:10px;border:1px dashed #9FC9C3;background:#F2F8F7;font-weight:600;font-size:14px;color:#0A4743;cursor:pointer}
+.pill{font-size:13px;font-weight:600;color:#0A4743;background:#E3F1EF;padding:4px 10px;border-radius:999px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#0F766E;padding:4px 10px;border-radius:6px}
+.warn{font-size:11px;font-weight:600;color:#8A4B0F;background:#FCEBD7;padding:1px 6px;border-radius:4px}
+.task{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 12px;border:1px solid #E4E1D9;border-radius:10px;font-size:14px}
+.task.done{background:#F2F8F7}
+.task input[type=checkbox]{width:18px;height:18px;accent-color:#0F766E;flex-shrink:0}
+.task span{flex:1;min-width:0}
+.task .x{width:36px;height:36px;border:none}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.tasks{grid-template-columns:1fr}}
+.total{background:#0F5F59;border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;color:#D5ECE8}
+.total .big{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:#fff}
+.total .act{font-size:13px;color:#FCD9B0}
+.dark{background:#1B1B19;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.btn{height:50px;border-radius:12px;border:none;background:#0F766E;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.btn.ghost{height:46px;background:transparent;border:1px solid #3A3934;color:#F4F3EF;font-weight:500;font-size:14px}
+.btn:disabled{opacity:.6;cursor:wait}
+.note{margin:0;font-size:13px;line-height:1.5;color:#55534E}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B1B19;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:90vw;display:none;z-index:9}
+/* PDF */
+#pdf{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1B1B19;font-family:Inter,sans-serif}
+.p-kop{background:#0F5F59;padding:28px 44px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.p-body{padding:24px 44px 20px;display:flex;flex-direction:column;gap:20px}
+.p-h{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #0F766E;padding-bottom:6px;margin-bottom:10px}
+.p-h h3{margin:0;font-size:17px;font-weight:700;color:#0F5F59}
+.p-sec{page-break-inside:avoid}
+.p-box{background:#F6F5F1;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.p-kv{display:flex;justify-content:space-between;align-items:baseline}
+.p-k{font-size:12px;color:#6B6860}
+.p-v{font-size:22px;font-weight:700}
+.p-cell{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #E4E1D9;border-radius:8px}
+.mute{color:#A8A49A}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <span class="eyebrow">Studio · Laporan Koordinator</span>
+    <h1>Laporan Harian</h1>
+    <span class="sub">Isi form dari atas ke bawah, lalu kirim hasilnya sebagai PDF.</span>
+  </div>
+  <div class="layout">
+    <div class="form" id="form"></div>
+    <aside class="aside">
+      <div class="dark">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#BDB9AF">Hasil laporan</span>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span id="sumTitle" style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff"></span>
+          <span id="sumDate" style="font-size:14px;color:#BDB9AF"></span>
+        </div>
+        <button class="btn" id="btnShare">Kirim PDF ke WhatsApp</button>
+        <button class="btn ghost" id="btnDownload">Unduh PDF</button>
+        <button class="btn ghost" id="btnReset">Kosongkan form</button>
+      </div>
+      <p class="note">"Kirim PDF ke WhatsApp" membuka menu Bagikan di iPad/HP. Pilih WhatsApp, lalu grup atau orang tujuan. Isian tersimpan otomatis di perangkat ini sampai dikosongkan.</p>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="pdf"></div>
+
+<script>
+const NAMES = ['Dimas','Kresna','Shan','Nofi','Aulia','Mayang','Riska','Rona','Lifi','Rafi','Yustari','Mauren','Nimas','Lulu','Reza'];
+const PLATFORMS = ['VGen','Etsy','Fiverr','Upwork','Lain-lain'];
+const KEY = 'laporan-harian-v1';
+const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const blankPlatform = (name) => ({ name, other:'', newChat:'', active:'', orderIn:'', orderDone:'', running:'', delivered:'', vgen:'', paypal:'', discord:'', bca:'', balance:'', activeOrder:'' });
+const blank = () => ({ nama:'', tanggal: todayISO(), platforms:[blankPlatform('VGen')], tasks:[], kurs:'17000', freelance:[{jenis:'',qty:'',nominal:''}], teknis:'', nonteknis:'', catatan:'' });
+
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch (e) { S = blank(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v) => parseFloat(String(v ?? '').replace(/\./g,'').replace(',', '.')) || 0;
+const numDec = (v) => parseFloat(String(v ?? '').replace(',', '.')) || 0;
+const usdFmt = (n) => '$' + n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+const idrFmt = (n) => 'Rp' + Math.round(n).toLocaleString('id-ID');
+const isVgen = (p) => p.name === 'VGen';
+const pName = (p) => p.name === 'Lain-lain' ? (p.other.trim() || 'Lain-lain') : p.name;
+const dateLabel = (iso) => { if (!iso) return '-'; const d = new Date(iso + 'T00:00:00'); return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); };
+const monthLabel = (iso) => iso ? new Date(iso + 'T00:00:00').toLocaleDateString('id-ID',{month:'long'}) : '';
+const X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55534E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+function calc() {
+  const kurs = num(S.kurs);
+  let usd = 0, act = 0;
+  S.platforms.forEach(p => {
+    if (isVgen(p)) usd += numDec(p.vgen) + numDec(p.paypal) + numDec(p.discord) + (kurs ? num(p.bca) / kurs : 0);
+    else { usd += numDec(p.balance); act += numDec(p.activeOrder); }
+  });
+  const fl = S.freelance.reduce((a, r) => a + num(r.nominal), 0);
+  return { kurs, usd, idr: usd * kurs, act, fl, hasAct: S.platforms.some(p => !isVgen(p)) };
+}
+
+function field(label, path, val, cls = 'in big', type = 'text', mode = 'numeric', ph = '0') {
+  return `<label class="f">${label}<input class="${cls}" type="${type}" inputmode="${mode}" data-k="${path}" value="${esc(val)}" placeholder="${ph}"></label>`;
+}
+
+function render() {
+  const nameOpts = ['<option value="">Pilih nama</option>'].concat(NAMES.map(n => `<option ${S.nama===n?'selected':''}>${n}</option>`)).join('');
+  const plRows = S.platforms.map((p, i) => `
+    <div class="row">
+      <span class="num">${i+1}</span>
+      <select class="in" style="flex:1 1 170px;width:auto" data-k="platforms.${i}.name" data-rerender aria-label="Platform">
+        ${PLATFORMS.map(x => `<option ${p.name===x?'selected':''}>${x}</option>`).join('')}
+      </select>
+      ${p.name==='Lain-lain' ? `<input class="in" style="flex:1 1 170px;width:auto" data-k="platforms.${i}.other" value="${esc(p.other)}" placeholder="Tulis nama platform" aria-label="Nama platform lain">` : ''}
+      ${S.platforms.length>1 ? `<button class="x" data-act="rmPlatform" data-i="${i}" aria-label="Hapus platform">${X}</button>` : ''}
+    </div>`).join('');
+  const done = S.tasks.filter(t => t.done).length;
+  const tasks = S.tasks.map((t, i) => `
+    <label class="task ${t.done?'done':''}">
+      <input type="checkbox" data-k="tasks.${i}.done" data-rerender ${t.done?'checked':''}>
+      <span>${esc(t.text)}</span>
+      <button class="x" data-act="rmTask" data-i="${i}" aria-label="Hapus tugas">${X}</button>
+    </label>`).join('');
+  const cards = S.platforms.map((p, i) => {
+    const b = `platforms.${i}.`;
+    const earn = isVgen(p) ? `
+      <div class="grid4">
+        ${field('VGen ($)', b+'vgen', p.vgen, 'in', 'text', 'decimal')}
+        ${field('PayPal ($)', b+'paypal', p.paypal, 'in', 'text', 'decimal')}
+        ${field('Discord ($)', b+'discord', p.discord, 'in', 'text', 'decimal')}
+        ${field('BCA (Rp)', b+'bca', p.bca, 'in', 'text', 'numeric')}
+      </div>` : `
+      <div class="grid2">
+        ${field('Balance available ($)', b+'balance', p.balance, 'in', 'text', 'decimal')}
+        <label class="f"><span class="row" style="gap:6px">Nilai active order ($) <span class="warn">tidak dihitung</span></span>
+          <input class="in dash" type="text" inputmode="decimal" data-k="${b}activeOrder" value="${esc(p.activeOrder)}" placeholder="0"></label>
+      </div>`;
+    return `
+    <section class="card">
+      <div class="row" style="gap:10px"><span class="tag">${esc(pName(p))}</span><h2>Angka hari ini</h2></div>
+      <div class="grid3">
+        <div class="grp"><span class="grp-t">Chat &amp; Lead</span>${field('New chat', b+'newChat', p.newChat)}${field('Aktif / nego', b+'active', p.active)}</div>
+        <div class="grp"><span class="grp-t">Status Order</span>${field('Masuk', b+'orderIn', p.orderIn)}${field('Selesai', b+'orderDone', p.orderDone)}</div>
+        <div class="grp"><span class="grp-t">Order Berjalan</span>${field('Berjalan', b+'running', p.running)}${field('Delivered', b+'delivered', p.delivered)}</div>
+      </div>
+      <div class="grp" style="padding-top:14px;border-top:1px solid #ECE9E2"><span class="grp-t">Earning bulan ini</span>${earn}</div>
+    </section>`;
+  }).join('');
+  const fl = S.freelance.map((r, i) => `
+    <div class="row" style="flex-wrap:nowrap">
+      <div style="flex:1;min-width:0;display:grid;grid-template-columns:6fr 2fr 4fr;gap:8px">
+        <input class="in" data-k="freelance.${i}.jenis" value="${esc(r.jenis)}" placeholder="mis. Sketch" aria-label="Jenis pekerjaan">
+        <input class="in" inputmode="numeric" data-k="freelance.${i}.qty" value="${esc(r.qty)}" placeholder="0" aria-label="Qty">
+        <input class="in" inputmode="numeric" data-k="freelance.${i}.nominal" value="${esc(r.nominal)}" placeholder="0" aria-label="Nominal rupiah">
+      </div>
+      <button class="x" data-act="rmFl" data-i="${i}" aria-label="Hapus baris">${X}</button>
+    </div>`).join('');
+
+  document.getElementById('form').innerHTML = `
+    <section class="card">
+      <h2>Identitas</h2>
+      <div class="grid2">
+        <label class="f">Nama koordinator/admin<select class="in" data-k="nama" data-rerender>${nameOpts}</select></label>
+        <label class="f">Tanggal<input class="in" type="date" data-k="tanggal" data-rerender value="${esc(S.tanggal)}"></label>
+      </div>
+      <div class="grp"><span style="font-size:12.5px;font-weight:500;color:#55534E">Platform yang dipegang</span>${plRows}
+        <button class="add" data-act="addPlatform">+ Tambah platform</button></div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between"><h2>Timeline hari ini</h2><span class="pill">${done} / ${S.tasks.length} selesai</span></div>
+      ${S.tasks.length ? `<div class="tasks">${tasks}</div>` : '<p class="note">Belum ada tugas. Tambahkan di bawah.</p>'}
+      <form class="row" id="taskForm" style="flex-wrap:nowrap">
+        <input class="in dash" id="taskInput" placeholder="Tambah tugas, mis. revisi sketsa klien" style="flex:1">
+        <button class="btn" type="submit" style="height:46px;padding:0 16px;background:#1B1B19;font-size:14px">+ Tambah</button>
+      </form>
+    </section>
+
+    ${cards}
+
+    <div class="total">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:14px;font-weight:500">Total Earned semua platform</span>
+        <span class="big" id="tUsd"></span>
+        <span id="tIdr" style="font-size:14px"></span>
+        <span class="act" id="tAct"></span>
+      </div>
+      <label class="f" style="color:#D5ECE8">Kurs (Rp per $1)<input class="in big" style="width:150px" inputmode="numeric" data-k="kurs" value="${esc(S.kurs)}"></label>
+    </div>
+
+    <section class="card">
+      <h2>Freelance</h2>
+      <div style="display:grid;grid-template-columns:6fr 2fr 4fr;gap:8px;font-size:12px;color:#55534E;font-weight:500;padding-right:54px"><span>Jenis pekerjaan</span><span>Qty</span><span>Nominal (Rp)</span></div>
+      ${fl}
+      <button class="add" style="border-color:#C9C5BB;background:#FAFAF8;color:#1B1B19;font-weight:500" data-act="addFl">+ Tambah baris freelance</button>
+      <div class="row" style="justify-content:space-between;padding-top:12px;border-top:1px solid #ECE9E2"><span style="color:#55534E">Total freelance</span><span id="tFl" style="font-weight:700;font-size:18px"></span></div>
+    </section>
+
+    <section class="card">
+      <h2>Kendala</h2>
+      <label class="f">Teknis<textarea class="in" rows="2" data-k="teknis" placeholder="Kosongkan jika tidak ada">${esc(S.teknis)}</textarea></label>
+      <label class="f">Non-teknis<textarea class="in" rows="2" data-k="nonteknis" placeholder="Kosongkan jika tidak ada">${esc(S.nonteknis)}</textarea></label>
+    </section>
+
+    <section class="card">
+      <h2>Catatan kegiatan harian</h2>
+      <textarea class="in" rows="6" data-k="catatan" placeholder="Ceritakan kegiatan hari ini: apa yang dikerjakan, dengan siapa, hasilnya apa." aria-label="Catatan kegiatan harian">${esc(S.catatan)}</textarea>
+    </section>`;
+  updateTotals();
+}
+
+function title() { return (S.nama || '[Nama]') + ' - ' + S.platforms.map(pName).join(' & '); }
+
+function updateTotals() {
+  const c = calc();
+  document.getElementById('tUsd').textContent = usdFmt(c.usd);
+  document.getElementById('tIdr').textContent = '≈ ' + idrFmt(c.idr);
+  document.getElementById('tAct').textContent = c.hasAct ? 'Active order (belum masuk, tidak dihitung): ' + usdFmt(c.act) : '';
+  document.getElementById('tFl').textContent = idrFmt(c.fl);
+  document.getElementById('sumTitle').textContent = title();
+  document.getElementById('sumDate').textContent = dateLabel(S.tanggal);
+}
+
+function setPath(path, val) {
+  const parts = path.split('.'); let o = S;
+  for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+  o[parts[parts.length - 1]] = val;
+}
+
+const form = document.getElementById('form');
+form.addEventListener('input', (e) => {
+  const k = e.target.dataset.k; if (!k) return;
+  setPath(k, e.target.type === 'checkbox' ? e.target.checked : e.target.value);
+  save();
+  if (e.target.dataset.rerender !== undefined) render(); else updateTotals();
+});
+form.addEventListener('change', (e) => {
+  if (e.target.dataset.rerender !== undefined && e.target.dataset.k) { setPath(e.target.dataset.k, e.target.type === 'checkbox' ? e.target.checked : e.target.value); save(); render(); }
+});
+form.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  e.preventDefault();
+  const i = +b.dataset.i;
+  const a = b.dataset.act;
+  if (a === 'addPlatform') S.platforms.push(blankPlatform(PLATFORMS.find(x => !S.platforms.some(p => p.name === x)) || 'Lain-lain'));
+  if (a === 'rmPlatform') S.platforms.splice(i, 1);
+  if (a === 'rmTask') S.tasks.splice(i, 1);
+  if (a === 'addFl') S.freelance.push({jenis:'',qty:'',nominal:''});
+  if (a === 'rmFl') { S.freelance.splice(i, 1); if (!S.freelance.length) S.freelance.push({jenis:'',qty:'',nominal:''}); }
+  save(); render();
+});
+form.addEventListener('submit', (e) => {
+  if (e.target.id !== 'taskForm') return;
+  e.preventDefault();
+  const v = document.getElementById('taskInput').value.trim();
+  if (!v) return;
+  S.tasks.push({ text: v, done: true });
+  save(); render();
+  document.getElementById('taskInput').focus();
+});
+
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 4000); }
+
+// ---------- PDF ----------
+const dash = (v) => (String(v ?? '').trim() === '' ? '<span class="mute">-</span>' : esc(v));
+function pdfHTML() {
+  const c = calc();
+  const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+  const open = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8A49A" stroke-width="2.5"><circle cx="12" cy="12" r="8"/></svg>';
+  const done = S.tasks.filter(t => t.done).length;
+  const box = (t, rows) => `<div class="p-box"><span style="font-size:12px;font-weight:700;color:#0F5F59">${t}</span>${rows.map(([k,v]) => `<div class="p-kv"><span class="p-k">${k}</span><span class="p-v">${String(v).trim()===''?'<span class="mute">-</span>':esc(v)}</span></div>`).join('')}</div>`;
+  const cell = (k, v) => `<div class="p-cell"><span style="font-size:11px;color:#6B6860">${k}</span><span style="font-size:17px;font-weight:700">${v}</span></div>`;
+  const money = (v, f) => String(v ?? '').trim() === '' ? '<span class="mute">-</span>' : f(v);
+  const platforms = S.platforms.map(p => {
+    const earn = isVgen(p)
+      ? `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${cell('VGen', money(p.vgen, v => usdFmt(numDec(v))))}${cell('PayPal', money(p.paypal, v => usdFmt(numDec(v))))}${cell('Discord', money(p.discord, v => usdFmt(numDec(v))))}${cell('BCA', money(p.bca, v => idrFmt(num(v))))}</div>`
+      : `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${cell('Balance available', money(p.balance, v => usdFmt(numDec(v))))}<div class="p-cell" style="border-style:dashed;border-color:#E3B47E;background:#FDF6EE"><span style="font-size:11px;color:#8A4B0F">Active order (tidak dihitung)</span><span style="font-size:17px;font-weight:700;color:#8A4B0F">${money(p.activeOrder, v => usdFmt(numDec(v)))}</span></div></div>`;
+    return `<div class="p-sec">
+      <div class="p-h"><div style="display:flex;align-items:center;gap:10px"><h3>Angka hari ini</h3><span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#0F766E;padding:3px 8px;border-radius:4px">${esc(pName(p))}</span></div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px">
+        ${box('Chat &amp; Lead', [['New chat', p.newChat], ['Aktif / nego', p.active]])}
+        ${box('Status Order', [['Masuk', p.orderIn], ['Selesai', p.orderDone]])}
+        ${box('Order Berjalan', [['Berjalan', p.running], ['Delivered', p.delivered]])}
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#0F5F59;margin-bottom:6px">Earning ${esc(monthLabel(S.tanggal))}</div>
+      ${earn}
+    </div>`;
+  }).join('');
+  const flRows = S.freelance.filter(r => r.jenis.trim() || r.nominal.trim());
+  const kendala = (label, v) => `<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#6B6860">${label}</span>${v.trim() ? `<span style="color:#9A3412;font-weight:600;white-space:pre-wrap">${esc(v)}</span>` : '<span class="mute">Tidak ada</span>'}</div>`;
+  return `
+  <div class="p-kop">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9FD8CE">Laporan Harian</span>
+      <span style="font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:#fff;line-height:1.1">${esc(S.nama || '-')}</span>
+      <span style="font-size:14px;color:#D5ECE8">Platform: ${esc(S.platforms.map(pName).join(', '))}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+      <span style="font-size:11px;color:#9FD8CE">Tanggal</span>
+      <span style="font-size:15px;font-weight:600;color:#fff">${esc(dateLabel(S.tanggal))}</span>
+    </div>
+  </div>
+  <div class="p-body">
+    <div class="p-sec">
+      <div class="p-h"><h3>Timeline hari ini</h3><span style="font-size:13px;font-weight:600;color:#0F5F59">${done} / ${S.tasks.length} selesai</span></div>
+      ${S.tasks.length ? `<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:6px;font-size:13px">${S.tasks.map(t => `<div style="display:flex;align-items:center;gap:8px">${t.done?check:open}<span${t.done?'':' class="mute"'}>${esc(t.text)}</span></div>`).join('')}</div>` : '<span class="mute" style="font-size:13px">Tidak ada</span>'}
+    </div>
+    ${platforms}
+    <div class="p-sec" style="display:flex;gap:12px;align-items:stretch">
+      <div style="flex:1;background:#E3F1EF;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:600;color:#0A4743">Total Earned semua platform</span><span style="font-size:11px;color:#0A4743">≈ ${idrFmt(c.idr)} (kurs ${num(S.kurs).toLocaleString('id-ID')})</span></div>
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:#0A4743">${usdFmt(c.usd)}</span>
+      </div>
+      ${c.hasAct ? `<div style="width:200px;border:1px dashed #E3B47E;background:#FDF6EE;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px"><span style="font-size:11px;color:#8A4B0F">Active order (belum masuk)</span><span style="font-size:20px;font-weight:700;color:#8A4B0F">${usdFmt(c.act)}</span></div>` : ''}
+    </div>
+    <div class="p-sec">
+      <div class="p-h"><h3>Freelance</h3></div>
+      ${flRows.length ? `
+      <div style="display:grid;grid-template-columns:7fr 2fr 3fr;font-size:11px;font-weight:600;color:#6B6860;padding:0 4px 4px"><span>Jenis pekerjaan</span><span>Qty</span><span style="text-align:right">Nominal</span></div>
+      ${flRows.map(r => `<div style="display:grid;grid-template-columns:7fr 2fr 3fr;font-size:14px;padding:8px 4px;border-bottom:1px solid #ECE9E2"><span>${dash(r.jenis)}</span><span>${dash(r.qty)}</span><span style="text-align:right;font-weight:600">${idrFmt(num(r.nominal))}</span></div>`).join('')}
+      <div style="display:flex;justify-content:space-between;padding:8px 4px 0;font-size:14px"><span style="color:#6B6860">Total freelance</span><span style="font-size:16px;font-weight:700">${idrFmt(c.fl)}</span></div>`
+      : '<span class="mute" style="font-size:13px">Tidak ada</span>'}
+    </div>
+    <div class="p-sec">
+      <div class="p-h" style="border-color:#C2410C"><h3 style="color:#9A3412">Kendala</h3></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px">${kendala('Teknis', S.teknis)}${kendala('Non-teknis', S.nonteknis)}</div>
+    </div>
+    <div class="p-sec">
+      <div class="p-h"><h3>Catatan kegiatan harian</h3></div>
+      ${S.catatan.trim() ? `<p style="margin:0;font-size:13px;line-height:1.55;white-space:pre-wrap">${esc(S.catatan)}</p>` : '<span class="mute" style="font-size:13px">Tidak ada</span>'}
+    </div>
+  </div>
+  <div style="padding:12px 44px;border-top:1px solid #ECE9E2;font-size:11px;color:#6B6860">Laporan Harian · dibuat ${new Date().toLocaleString('id-ID')}</div>`;
+}
+
+function fileName() {
+  const n = (S.nama || 'Laporan').replace(/[^A-Za-z0-9]+/g, '-');
+  return `Laporan-Harian-${n}-${S.tanggal || todayISO()}.pdf`;
+}
+
+async function makePdf() {
+  if (!window.html2pdf) throw new Error('Pembuat PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
+  const el = document.getElementById('pdf');
+  el.innerHTML = pdfHTML();
+  const blob = await html2pdf().set({
+    margin: 0, filename: fileName(),
+    image: { type: 'jpeg', quality: 0.95 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+    jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] },
+    pagebreak: { mode: ['css'], avoid: '.p-sec' }
+  }).from(el).outputPdf('blob');
+  el.innerHTML = '';
+  return blob;
+}
+
+function check() {
+  if (!S.nama) { toast('Pilih nama koordinator/admin dulu.'); return false; }
+  return true;
+}
+
+
+async function run(btn, fn) {
+  if (!check()) return;
+  const label = btn.textContent; btn.disabled = true; btn.textContent = 'Membuat PDF...';
+  try { await fn(await makePdf()); }
+  catch (e) { if (e && e.name !== 'AbortError') toast(e.message || 'Gagal membuat PDF.'); }
+  finally { btn.disabled = false; btn.textContent = label; }
+}
+
+let DL = null;
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('downloads').then(d => { DL = d; }).catch(() => {});
+}
+
+async function saveFile(blob) {
+  if (DL) {
+    try { await DL.save({ filename: fileName(), data: blob }); return 'saved'; }
+    catch (e) {
+      if (e && e.code === 'declined') return 'declined';
+      throw new Error('PDF tidak bisa disimpan di tampilan ini. Buka halaman di browser.');
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = fileName();
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  return 'saved';
+}
+
+document.getElementById('btnDownload').addEventListener('click', (e) => run(e.currentTarget, async (blob) => {
+  if (await saveFile(blob) === 'saved') toast('PDF tersimpan.');
+}));
+document.getElementById('btnShare').addEventListener('click', (e) => run(e.currentTarget, async (blob) => {
+  const file = new File([blob], fileName(), { type: 'application/pdf' });
+  let canShare = false;
+  try { canShare = !DL && !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (err) {}
+  if (canShare) {
+    await navigator.share({ files: [file], title: 'Laporan Harian ' + title(), text: 'Laporan Harian ' + title() + ' · ' + dateLabel(S.tanggal) });
+    return;
+  }
+  if (await saveFile(blob) === 'saved') toast('PDF tersimpan. Jika menu Bagikan tidak muncul, buka file PDF-nya lalu kirim lewat WhatsApp.');
+}));
+
+const resetBtn = document.getElementById('btnReset');
+resetBtn.addEventListener('click', () => {
+  if (!resetBtn.dataset.sure) {
+    resetBtn.dataset.sure = '1'; resetBtn.textContent = 'Yakin? Tekan sekali lagi';
+    setTimeout(() => { delete resetBtn.dataset.sure; resetBtn.textContent = 'Kosongkan form'; }, 4000);
+    return;
+  }
+  delete resetBtn.dataset.sure; resetBtn.textContent = 'Kosongkan form';
+  const nama = S.nama; S = blank(); S.nama = nama; save(); render(); toast('Form dikosongkan.');
+});
+
+render();
+</script>
+</body>
+</html>

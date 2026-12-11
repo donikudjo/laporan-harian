@@ -57,6 +57,7 @@ textarea.in{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
 .note{margin:0;font-size:13px;line-height:1.5;color:#55534E}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B1B19;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:90vw;display:none;z-index:9}
 /* PDF */
+.html2pdf__container{left:0!important;right:auto!important;margin:0!important;width:794px!important}
 #pdf{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1B1B19;font-family:Inter,sans-serif}
 .p-kop{background:#0F5F59;padding:24px 44px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .p-body{padding:20px 44px 24px;display:flex;flex-direction:column;gap:14px}
@@ -378,7 +379,7 @@ async function makePdf() {
   const blob = await html2pdf().set({
     margin: 0, filename: fileName(),
     image: { type: 'jpeg', quality: 0.95 },
-    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 794 },
+    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, x: 0, y: 0, windowWidth: 794 },
     jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] },
     pagebreak: { mode: ['css'], avoid: '.p-sec' }
   }).from(el.firstElementChild).outputPdf('blob');

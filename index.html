@@ -58,9 +58,9 @@ textarea.in{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B1B19;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;max-width:90vw;display:none;z-index:9}
 /* PDF */
 #pdf{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#1B1B19;font-family:Inter,sans-serif}
-.p-kop{background:#0F5F59;padding:28px 44px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.p-body{padding:24px 44px 20px;display:flex;flex-direction:column;gap:20px}
-.p-h{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #0F766E;padding-bottom:6px;margin-bottom:10px}
+.p-kop{background:#0F5F59;padding:24px 44px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.p-body{padding:20px 44px 24px;display:flex;flex-direction:column;gap:14px}
+.p-h{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid #0F766E;padding-bottom:5px;margin-bottom:8px}
 .p-h h3{margin:0;font-size:17px;font-weight:700;color:#0F5F59}
 .p-sec{page-break-inside:avoid}
 .p-box{background:#F6F5F1;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -331,6 +331,7 @@ function pdfHTML() {
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
       <span style="font-size:11px;color:#9FD8CE">Tanggal</span>
       <span style="font-size:15px;font-weight:600;color:#fff">${esc(dateLabel(S.tanggal))}</span>
+      <span style="font-size:10px;color:#9FD8CE;margin-top:4px">Dibuat ${new Date().toLocaleString('id-ID')}</span>
     </div>
   </div>
   <div class="p-body">
@@ -362,8 +363,7 @@ function pdfHTML() {
       <div class="p-h"><h3>Catatan kegiatan harian</h3></div>
       ${S.catatan.trim() ? `<p style="margin:0;font-size:13px;line-height:1.55;white-space:pre-wrap">${esc(S.catatan)}</p>` : '<span class="mute" style="font-size:13px">Tidak ada</span>'}
     </div>
-  </div>
-  <div style="padding:12px 44px;border-top:1px solid #ECE9E2;font-size:11px;color:#6B6860">Laporan Harian · dibuat ${new Date().toLocaleString('id-ID')}</div>`;
+  </div>`;
 }
 
 function fileName() {
